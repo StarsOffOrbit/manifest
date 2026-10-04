@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+  <remote name="starlight"
+          fetch="https://github.com/StarsOffOrbit"
+          revision="seventeen" />
+
+  <remove-project path="bootable/recovery" />
+  <remove-project path="build/make" />
+  <remove-project path="build/soong" />
+  <remove-project path="frameworks/base" />
+  <remove-project path="frameworks/native" />
+  <remove-project path="packages/apps/DolbyAtmos" />
+  <remove-project path="packages/apps/Settings" />
+  <remove-project path="prebuilts/rust-toolchain/linux-musl-x86" />
+  <remove-project path="system/sepolicy" />
+  <remove-project path="vendor/custom" />
+  <remove-project path="vendor/lineage" />
+  <remove-project path="vendor/pixel/gms" />
+
+  <project path="bootable/recovery" name="bootable_recovery" groups="pdk" remote="starlight" />
+  <project path="build/make" name="build" groups="pdk,sysui-studio" remote="starlight">
+    <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
+    <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
+    <linkfile src="core" dest="build/core" />
+    <linkfile src="envsetup.sh" dest="build/envsetup.sh" />
+    <linkfile src="target" dest="build/target" />
+    <linkfile src="tools" dest="build/tools" />
+  </project>
+  <project path="build/soong" name="build_soong" groups="pdk,tradefed,sysui-studio" remote="starlight" />
+  <project path="frameworks/base" name="frameworks_base" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="starlight" />
+  <project path="frameworks/native" name="frameworks_native" groups="pdk,sysui-studio" remote="starlight" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" groups="pdk-fs,pdk-cw-tvc,sysui-studio" remote="starlight" />
+  <project path="system/sepolicy" name="system_sepolicy" groups="pdk" remote="starlight" />
+  <project path="vendor/constellations" name="vendor_constellations" remote="starlight" />
+  <project path="vendor/lineage" name="vendor_lineage" remote="starlight" />
+  <project path="vendor/starlight" name="vendor_starlight" remote="starlight" />
+  <project path="vendor/pixel/gms" name="DistantConstellations/proprietary_vendor_pixel_gms-17" remote="gitlab" />
+
+</manifest>
